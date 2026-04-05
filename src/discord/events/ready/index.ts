@@ -1,0 +1,1 @@
+export { registerReadyEvent } from "./ready";
