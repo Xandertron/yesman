@@ -1,28 +1,4 @@
-/**
- * Tool definitions sent to Ollama so the AI can take moderation actions.
- * Each tool maps to a real Discord API action executed in tools/executor.ts.
- */
-
-export interface OllamaTool {
-  type: "function";
-  function: {
-    name: string;
-    description: string;
-    parameters: {
-      type: "object";
-      properties: Record<string, unknown>;
-      required: string[];
-    };
-  };
-}
-
-export type ToolName =
-  | "ban_member"
-  | "kick_member"
-  | "timeout_member"
-  | "delete_message"
-  | "warn_member"
-  | "no_action";
+import type { OllamaTool } from "./definitions.types";
 
 export const MODERATION_TOOLS: OllamaTool[] = [
   {
